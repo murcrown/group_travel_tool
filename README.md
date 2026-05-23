@@ -7,7 +7,7 @@
 ![Project Status](https://img.shields.io/badge/status-in%20development-yellow)
 ![Architecture](https://img.shields.io/badge/architecture-MVC-blue)
 ![Future Architecture](https://img.shields.io/badge/future-microservices-purple)
-![License](https://img.shields.io/badge/license-not%20specified-lightgrey)
+![License](https://img.shields.io/badge/license-Apache%202.0-green)
 
 </div>
 
@@ -170,9 +170,11 @@ It is intended to grow from an academic project into a more complete and maintai
 
 ---
 
-## 📦 Installation
+## 📦 Local Installation
 
-> This section should be adapted depending on your local environment and project structure.
+> ⚠️ The project has currently only been tested in a local development environment using **XAMPP**, **Apache**, **MySQL**, and **phpMyAdmin**.
+
+The installation process below describes the current local setup. It may change in the future if the project is deployed, containerized, or migrated to a different architecture.
 
 1. Clone the repository:
 
@@ -180,17 +182,45 @@ It is intended to grow from an academic project into a more complete and maintai
 git clone https://github.com/your-username/group-travel-tool.git
 ```
 
-2. Move into the project directory:
+2. Move or copy the project folder into your XAMPP `htdocs` directory:
 
-```bash
-cd group-travel-tool
+```text
+/xampp/htdocs/group-travel-tool
 ```
 
-3. Configure the database connection according to your local environment.
+3. Start the required services from the XAMPP Control Panel:
 
-4. Import the database schema if required.
+```text
+Apache
+MySQL
+```
 
-5. Run the project using your local server environment.
+4. Open phpMyAdmin in your browser:
+
+```text
+http://localhost/phpmyadmin
+```
+
+5. Create a new MySQL database for the project.
+
+6. Import the provided database schema if the repository includes a `.sql` file.
+
+7. Update the database connection settings in the project configuration file according to your local environment. For a typical XAMPP setup, this may include values such as:
+
+```text
+Host: localhost
+User: root
+Password:
+Database: your_database_name
+```
+
+8. Open the application in your browser:
+
+```text
+http://localhost/group-travel-tool
+```
+
+> The exact path may vary depending on the project folder name and internal routing structure.
 
 ---
 
@@ -243,9 +273,9 @@ Potential contribution areas include:
 
 ## 📄 License
 
-This project currently does not specify a license.
+This project currently uses the **Apache License 2.0** on a provisional basis.
 
-If you plan to make the repository public or allow contributions, consider adding a license such as MIT, Apache 2.0, or GPL depending on your goals.
+The license may change in the future as the project evolves, especially if the goal becomes to make the project more open, collaborative, or easier to reuse. Any license change will be reflected in the repository documentation.
 
 ---
 
