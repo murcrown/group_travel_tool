@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!--fuentes importadas de google fonts (Montserrat y Open Sans)-->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@1,900&family=Open+Sans&display=swap"
+      rel="stylesheet"
+    />
+    <!--CSS-->
+    <link href="../vista/css/homeStile.css" type="text/css" rel="stylesheet" />
+    <link href="../vista/css/homeNavbar.css" type="text/css" rel="stylesheet" />
+
+    <title>Home</title>
+  </head>
+  <body>
+    <!--Meter un header y un footer por motivos de diseño,
+        aprovechar el espacio para un botón de crear grupo y algo más de info-->
+    <header class="header">
+      <nav class="nav" role="navigation" aria-label="main navigation">
+        <!--boton crear grupo-->
+        <div class="groupButtonNav">
+          <a href="createGroup.html" class="navbar-item">
+            <button class="button">Crear grupo</button>
+          </a>
+        </div>
+        <!--id del usuario-->
+        <div class="userIdInfo" id="userIdContainer">
+          <!--contenido sobre el id del usuario mostrada con JS-->
+        </div>
+        <!--boton cierre de sesión-->
+        <div class="logOut">
+          <form action="../controlador/closeSession.php" method="POST">
+            <button type="submit" name="closeSession">Cerrar Sesión</button>
+          </form>
+        </div>
+      </nav>
+    </header>
+
+    <!--inicio del contenido principal de la página-->
+    <div class="contentWrap">
+      <!--Inicio de la tabla que contendra la información del Itinerario
+    tambien contiene el formulario para la realización de propuestas y 
+    el formulario para la votación de las propuestas-->
+
+      <div class="wrap">
+        <h1>Itinerario</h1>
+        <div class="tableContainer" id="itinerarySection">
+          <table id="itineraryTable" class="tables">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Destino</th>
+                <th>fecha</th>
+                <th>resultado de la votación</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!--Campo para pintar los datos extraidos de la base de datos,
+            en este caso la lista de propuestas aceptadas y rechazadas del itinerario-->
+            </tbody>
+          </table>
+        </div>
+        <div class="formVoteContainer">
+          <label class="label">Vota por tu propuesta favorita</label>
+          <form
+            class="form"
+            id="votationForm"
+            method="post"
+            action="../controlador/votesController.php"
+          >
+            <!--id del destino por el que vas a votar-->
+            <input
+              type="number"
+              placeholder="Introduce el ID del destio a votar"
+              id="voteId"
+              name="voteIdSection"
+              required
+            />
+            <label for="trueSelector" class="label">
+              <!--Aceptar propuesta-->
+              <input
+                type="radio"
+                id="trueSelector"
+                name="trueOrFalse"
+                value="true"
+                required
+              />
+              Voto a favor
+            </label>
+            <!--Rechazar propuesta-->
+            <label for="falseSelector" class="label">
+              <input
+                type="radio"
+                id="falseSelector"
+                name="trueOrFalse"
+                value="false"
+                required
+              />
+              Voto en contra
+            </label>
+            <input type="submit" />
+          </form>
+        </div>
+        <div class="formProposalContainer">
+          <div class="proposalForm">
+            <label class="label">Realiza una propuesta</label>
+            <form
+              class="form"
+              id="proposalForm"
+              method="post"
+              action="../controlador/proposalController.php"
+            >
+              <input type="text" name="proposalSection" required />
+              <input type="date" name="dateSection" required />
+              <input type="submit" />
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!--Inicio de la tabla que contendra la información de gastos
+    tambien contiene el formulario para el registro de un gasto-->
+
+      <div class="wrap">
+        <h1>Gastos</h1>
+        <div class="tableContainer" id="billSection">
+          <table id="billsTable" class="tables">
+            <thead>
+              <tr>
+                <th>ID del usuario</th>
+                <th>Descripción</th>
+                <th>Monto</th>
+                <th>Fecha</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!--Campo para pintar los datos extraidos de la base de datos,
+          en este caso el listado de los gastos del grupo-->
+            </tbody>
+          </table>
+        </div>
+        <div class="formContainer">
+          <form
+            class="form"
+            id="formBill"
+            method="post"
+            action="../controlador/billsController.php"
+          >
+            <div class="gridContainer">
+              <!--id del usuario que realiza el gasto en nombre del grupo-->
+              <div class="content">
+                <label class="label">id del usuario que realiza el gasto</label>
+                <div class="controller">
+                  <input
+                    type="number"
+                    placeholder="id del usuario"
+                    id="userId"
+                    name="userIdSection"
+                    required
+                  />
+                </div>
+              </div>
+              <!--Descripción del gasto realizado-->
+              <div class="content">
+                <label class="label">Descripción del gasto</label>
+                <div class="controller">
+                  <input
+                    type="text"
+                    placeholder="Descripción del gasto"
+                    id="descriptionId"
+                    name="descriptionSection"
+                    required
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="formBillSeconSection">
+              <!--Cantidad de dinero gastada-->
+              <div class="content">
+                <label class="label">Cantidad de dinero gastada</label>
+                <div class="controller">
+                  <!--En un primer momento, al no usar step = "0.01"
+            el input de tipo number no aceptava decimales, lo que suponia un problema-->
+                  <input
+                    type="number"
+                    step="0.01"
+                    placeholder="Cantidad gastada"
+                    id="amountId"
+                    name="amountSection"
+                    required
+                  />
+                </div>
+              </div>
+              <!--enviar formulario-->
+              <div class="billSubmit">
+                <input type="submit" name="sendBill" value="Guardar gasto" />
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!--Aquí podemos ver la información referente a la deuda del usuario
+    de forma actualizada-->
+      <div class="wrap">
+        <h1>Deudas</h1>
+        <div class="tableContainer" id="debtSection">
+          <table id="debtTable" class="tables">
+            <thead>
+              <tr>
+                <th>ID usuario</th>
+                <th>Balance actual</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!--Campo para pintar los datos extraidos de la base de datos,
+          en este caso el balance economico de los distintos miembros-->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!--Tabla de integrantes del grupo y controles de edición de grupo agregar nuevo miembro,
+    eliminar miembro y eliminar grupo-->
+      <div class="wrap">
+        <h1>Grupo</h1>
+        <div class="tableContainer" id="groupSection">
+          <table id="groupTable" class="tables">
+            <thead>
+              <tr>
+                <th>ID usuario</th>
+                <th>Nombre de usuario</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!--Campo para pintar los datos extraidos de la base de datos,
+          en este caso la lista de miembros del grupo-->
+            </tbody>
+          </table>
+        </div>
+        <!--Añadir nuevo miembro del grupo añadiendo su id de usuario-->
+        <div class="formEditGroupContainer">
+          <div class="gridContainer">
+            <div class="addMemberForm">
+              <label class="label">Añadir nuevo miembro del grupo</label>
+              <form
+                class="form"
+                id="addMemberForm"
+                method="post"
+                action="../controlador/addMemberController.php"
+              >
+                <input type="number" name="addMemberSection" required />
+                <input type="submit" />
+              </form>
+            </div>
+            <div class="deleteMemberForm">
+              <label class="label">Eliminar un miembro del grupo</label>
+              <form
+                class="form"
+                id="deleteMemberForm"
+                method="post"
+                action="../controlador/deleteMemberController.php"
+              >
+                <input type="number" name="deleteMemberSection" required />
+                <input type="submit" />
+              </form>
+            </div>
+          </div>
+        </div>
+        <div class="formDeleteMemberContainer">
+          <form action="../controlador/deleteGroupController.php" method="POST">
+            <button type="submit" name="deleteGroup">Eliminar grupo</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!--Footer, de momento solo tiene algo de información básica sobre el proyecto,
+    pero la idea es añadir más información a medida que se trabaje más en un futuro-->
+    <footer class="footer">
+      <div class="info">
+        <p>
+          <strong>Trabajo final DAW 2025</strong> Brayan Joseph Arroyo Aldana
+        </p>
+      </div>
+    </footer>
+    <!--conexión con el archivo JS, esta situado aquí porque no funcionaba correctamente
+    situandolo en el head-->
+    <script type="text/javascript" src="js/home.js"></script>
+  </body>
+</html>

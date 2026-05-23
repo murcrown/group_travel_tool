@@ -1,0 +1,183 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #101014;
+}
+
+h1 {
+  font-family: "Montserrat", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 900;
+  font-style: italic;
+  color: #ffffff;
+  text-align: center;
+  padding-top: 15px;
+}
+
+p {
+  font-family: "Open Sans", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+  color: #ffffff;
+  text-align: center;
+}
+
+.label{
+  font-family: "Montserrat", sans-serif;
+  font-optical-sizing: auto;
+  font-style: italic;
+  color: #ffffff;
+  text-align: center;
+  padding-top: 15px;
+}
+
+.wrap{
+  background-color: #171d24;
+  width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 30px;
+  border-radius: 1%;
+}
+
+.contentWrap{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  row-gap: 30px;
+}
+
+.tableContainer{
+  border-radius: 1%;
+  width: 800px;
+  height: 200px;
+  margin-left: auto;
+  margin-right: auto;
+  overflow-y: auto;
+}
+
+.formContainer{
+  border-radius: 1%;
+  background-color: #2a3440;
+  width: 800px;
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+.gridContainer{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  row-gap: 30px;
+}
+
+.formVoteContainer{
+  border-radius: 1%;
+  background-color: #2a3440;
+  width: 800px;
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+  padding-top: 25px;
+  padding-bottom: 25px;
+}
+
+.formProposalContainer{
+  border-radius: 1%;
+  background-color: #171d24;
+  width: 800px;
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+  padding-top: 25px;
+  padding-bottom: 25px;
+}
+
+.formEditGroupContainer{
+  border-radius: 1%;
+  background-color: #2a3440;
+  width: 800px;
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+  padding-top: 25px;
+  padding-bottom: 25px;
+}
+
+.formDeleteMemberContainer{
+  border-radius: 1%;
+  background-color: #171d24;
+  width: 800px;
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+  padding-top: 25px;
+  padding-bottom: 25px;
+}
+
+.formBillSeconSection{
+  border-radius: 1%;
+  background-color: #2a3440;
+  width: 800px;
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+  padding-top: 30px;
+  padding-bottom: 10px;
+}
+
+.billSubmit{
+  padding-top: 20px;
+}
+
+.tables {
+  border-collapse: collapse;
+  margin-top: 20px;
+  width: 100%;
+  max-width: 800px;
+  margin: 20px auto;
+  background-color: #171d24;
+}
+
+.tables th, .tables td {
+  padding: 10px;
+  font-family: "Open Sans", sans-serif;
+  font-optical-sizing: auto;
+  text-align: center;
+  color: #fff;
+}
+
+.tables thead {
+  background-color: #171d24;
+  font-family: "Montserrat", sans-serif;
+  font-optical-sizing: auto;
+  font-style: italic;
+  font-weight: bold;
+  color: #ffffff;
+}
+/*con esto damos un color concreto a las filas que sean pares de la tabla
+de este modo podemos diferenciar mejor cada una de las diferentes filas*/
+.tables tbody tr:nth-child(even) {
+  background-color: #171d24; 
+}
+/*con esto damos un color concreto a las filas que sean inpares de la tabla*/
+.tables tbody tr:nth-child(odd) {
+  background-color: #2a3440;
+}
+
+.formDeleteMemberContainer form button{
+  background-color: rgb(189, 43, 43);
+  font-family: "Open Sans", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: bold;
+  color: #fff;
+  height: 30px;
+  width: 150px;
+}
+
+.footer{
+  margin-top: 50px;
+}

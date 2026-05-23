@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!--fuentes importadas de google fonts (Montserrat y Open Sans)-->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@1,900&family=Open+Sans&display=swap"
+      rel="stylesheet"
+    />
+    <!--JS y CSS-->
+    <link href="../vista/css/createUser.css" type="text/css" rel="stylesheet" />
+    <script type="text/javascript" src=""></script>
+
+    <title>crear usuario</title>
+  </head>
+  <body>
+    <!--Comienzo formulario-->
+    <div class="formContainer">
+      <h1>Crear usuario</h1>
+      <div class="wrap">
+        <div class="userForm">
+          <form
+            class="form"
+            id="formUser"
+            method="post"
+            action="../controlador/saveUsersController.php"
+          >
+            <!--email-->
+            <div class="content">
+              <div class="controller">
+                <label class="label">email</label>
+                <input
+                  type="text"
+                  placeholder="email"
+                  id="email"
+                  name="emailSection"
+                />
+              </div>
+            </div>
+            <!--nombre usuario-->
+            <div class="content">
+              <div class="controller">
+                <label class="label">Nombre de usuario</label>
+                <input
+                  type="text"
+                  placeholder="Nombre de usuario"
+                  id="userid"
+                  name="useridSection"
+                />
+              </div>
+            </div>
+            <!--Contraseña-->
+            <div class="content">
+              <label class="label">Contraseña</label>
+              <div class="controller">
+                <input
+                  type="text"
+                  placeholder="Contraseña"
+                  id="password"
+                  name="passwordSection"
+                />
+              </div>
+            </div>
+            <!--enviar formulario-->
+            <div class="submit">
+              <input type="submit" name="saveUsers" value="Crear usuario" />
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

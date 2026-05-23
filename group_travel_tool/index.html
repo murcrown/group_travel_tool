@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!--fuentes importadas de google fonts (Montserrat y Open Sans)-->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@1,900&family=Open+Sans&display=swap"
+      rel="stylesheet"
+    />
+    <!--JS y CSS-->
+    <link href="vista/css/formStile.css" type="text/css" rel="stylesheet" />
+    <script type="text/javascript" src=""></script>
+
+    <title>Login</title>
+  </head>
+  <body>
+    <!--Comienzo formulario-->
+    <div class="formContainer">
+      <h1>Inicio de sesión</h1>
+      <div class="wrap">
+        <div class="formLogin">
+          <form class="form" id="formLogin" method="post" action="controlador/loginController.php">
+            <!--nombre usuario-->
+            <div class="content">
+              <div class="controller">
+                <label class="label">Nombre de usuario</label>
+                <input
+                  type="text"
+                  placeholder="Nombre de usuario"
+                  id="userId"
+                  name="userIdSection"
+                  required
+                />
+              </div>
+            </div>
+            <!--Contraseña-->
+            <div class="content">
+              <div class="controller">
+                <label class="label">Contraseña</label>
+                <input
+                  type="text"
+                  placeholder="Contraseña"
+                  id="password"
+                  name="passwordSection"
+                  required
+                />
+              </div>
+            </div>
+            <!--enviar formulario-->
+            <div class="submit">
+              <input type="submit" name="sendLogin" value="Iniciar sesión" />
+            </div>
+          </form>
+        </div>
+        <div class="info">
+          <p name="information">
+            Si no tienes un usuario creado, por favor, crea uno desde el siguiente botón 
+          </p>
+          <div class="reDirect">
+            <a href="vista/createUser.html">
+              <button class="button">Crear usuario</button>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!--fuentes importadas de google fonts (Montserrat y Open Sans)-->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@1,900&family=Open+Sans&display=swap"
+      rel="stylesheet"
+    />
+    <!--CSS-->
+    <link href="../vista/css/createGroup.css" type="text/css" rel="stylesheet" />
+    
+    <title>crear un grupo</title>
+  </head>
+  <body>
+    <!--Comienzo formulario-->
+    <div class="formContainer">
+      <h1>Crear Grupo</h1>
+      <div class="wrap">
+        <div class="groupForm">
+          <form
+        class="form"
+        id="formGroup"
+        method="post"
+        action="../controlador/createGroupController.php"
+      >
+        <!--nombre del grupo-->
+        <div class="grid">
+          <div class="content">
+            <label for="groupSection" class="label">Nombre del grupo</label>
+            <div class="controller">
+              <input
+                type="text"
+                placeholder="Nombre del grupo"
+                id="groupId"
+                name="groupSection"
+                required
+              />
+            </div>
+          </div>
+          <!--ingreso del número iD unico de usuario para identificar al creador-->
+          <div class="content">
+            <label class="label">ID del creador</label>
+            <div class="controller">
+              <input
+                type="text"
+                placeholder="introduzca su iD"
+                id="creadorId"
+                name="creatorIdSection"
+                required
+              />
+            </div>
+          </div>
+        </div>
+        <br>
+        <!--campo para los miembros del grupo generado con JavaScript-->
+        <label for="membersController" class="label"></label>
+        <div id="membersController">
+          <!--campo generado desde groupForm.js-->
+        </div>
+        <button type="button" class="button" id="createButton">Añadir integrante</button>
+        <button type="button" class="button" id="deleteButton">Eliminar integrante</button>
+        <!--enviar formulario-->
+        <div class="submit">
+          <input type="submit" name="createGroup" value="Crear grupo" />
+        </div>
+      </form>
+        </div>
+      </div>
+    </div>
+    <!--JS-->
+    <script type="text/javascript" src="js/addMembers.js"></script>
+  </body>
+</html>

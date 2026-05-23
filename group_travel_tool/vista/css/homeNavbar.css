@@ -1,0 +1,23 @@
+.nav{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px;
+    background: #171d24;
+    height: 50px;
+}
+
+.groupButtonNav, .userIdInfo, .logOut{
+    flex: 1;
+}
+.groupButtonNav{
+    text-align: left;
+}
+
+.userIdInfo{
+    text-align: center;
+}
+
+.logOut{
+    text-align: right;
+}
